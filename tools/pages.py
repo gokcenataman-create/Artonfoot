@@ -6,7 +6,7 @@ import json,html,os,re,shutil,datetime
 R=os.path.dirname(os.path.dirname(os.path.abspath(__file__)));os.chdir(R)
 B='https://artonfoot.com/';E=lambda s:html.escape(s or '',quote=True)
 CHK=json.load(open('checked.json'))['checked'];today=max(CHK,datetime.date.today().isoformat())
-AREAS=[('mayfair','mayfair','Mayfair and St James’s'),('fitzrovia','fitzrovia-soho','Fitzrovia and Soho'),('bloomsbury','bloomsbury-holborn','Bloomsbury and Holborn'),('clerkenwell','clerkenwell-old-street','Clerkenwell and Old Street'),('shoreditch','shoreditch-whitechapel','Shoreditch and Whitechapel'),('east','bethnal-green-hackney','Bethnal Green and Hackney'),('marylebone','marylebone-hyde-park','Marylebone and Hyde Park'),('west','trafalgar-square-westminster','Trafalgar Square and Westminster'),('southbank','south-bank-bermondsey','South Bank and Bermondsey'),('south','south-london','Vauxhall, Peckham and South London'),('kensington','kensington','Kensington'),('north','camden-hampstead','Camden and Hampstead'),('southwest','kingston-richmond-ealing','Kingston, Richmond and Ealing')]
+AREAS=[('mayfair','mayfair','Mayfair and St James’s'),('fitzrovia','fitzrovia-soho','Fitzrovia and Soho'),('bloomsbury','bloomsbury-holborn','Bloomsbury and Holborn'),('clerkenwell','clerkenwell-old-street','Clerkenwell and Old Street'),('shoreditch','shoreditch-whitechapel','Shoreditch and Whitechapel'),('east','bethnal-green-hackney','Bethnal Green and Hackney'),('marylebone','marylebone-hyde-park','Marylebone and Hyde Park'),('west','trafalgar-square-westminster','Trafalgar Square and Westminster'),('southbank','south-bank-bermondsey','South Bank and Bermondsey'),('south','south-london','Vauxhall, Peckham and South London'),('kensington','kensington','Kensington'),('north','camden-hampstead','Camden and Hampstead'),('richmond','richmond-twickenham','Richmond and Twickenham'),('southwest','kingston-hampton-court','Kingston and Hampton Court'),('ealing','ealing-chiswick','Ealing and Chiswick')]
 S=[s for s in json.load(open('shows.json')) if not s.get('ev') and not s.get('none') and (s.get('e') or '9')>=today]
 def D(d):
     x=datetime.date.fromisoformat(d);return f'{x.day} {x:%B %Y}'
@@ -22,13 +22,14 @@ def hours(h):
     return '; '.join(out)
 def when(s):
     a,b=s.get('s'),s.get('e')
+    if s.get('al') and not (a and a>today):return s['al']+('' if s['al'].startswith('Until') else ', open to visit')
     if a and a>today:return 'Opens '+D(a)+(', until '+D(b) if b else '')
     return ('On now, until '+D(b)) if b else 'On now'
 def item(s):
     h=hours(s.get('h'));re_=s.get('re')
     return f'<li><h3>{E(s["t"])}</h3><p><b>{E(s["g"])}</b>, {E(", ".join(filter(None,[s.get("ad"),s.get("pc")])))}</p><p>{when(s)}</p>'+(f'<p>Usual hours: {h}</p>' if h else '')+(f'<p>Closed for the holidays until {D(re_)}</p>' if re_ and re_>today else '')+f'<p><a href="{E(s["web"])}">{E(s["g"].split(",")[0])} website</a></p></li>'
 def ld(name,url,L):
-    ev=[{"@type":"ListItem","position":i+1,"item":{"@type":"ExhibitionEvent","name":s['t'],"startDate":s['s'],"endDate":s['e'],"url":s['web'],"location":{"@type":"Place","name":s['g'],"address":{"@type":"PostalAddress","streetAddress":s.get('ad') or '',"addressLocality":"London","postalCode":s.get('pc') or '',"addressCountry":"GB"}}}} for i,s in enumerate([s for s in L if s.get('s') and s.get('e')])]
+    ev=[{"@type":"ListItem","position":i+1,"item":{"@type":"ExhibitionEvent","name":s['t'],"startDate":s['s'],"endDate":s['e'],"url":s['web'],"location":{"@type":"Place","name":s['g'],"address":{"@type":"PostalAddress","streetAddress":s.get('ad') or '',"addressLocality":"London","postalCode":s.get('pc') or '',"addressCountry":"GB"}}}} for i,s in enumerate([s for s in L if s.get('s') and s.get('e') and not s.get('al')])]
     return json.dumps({"@context":"https://schema.org","@type":"CollectionPage","name":name,"url":url,"inLanguage":"en-GB","isPartOf":{"@type":"WebSite","name":"Art on Foot","url":B},"mainEntity":{"@type":"ItemList","itemListElement":ev}},ensure_ascii=False).replace('<','\\u003c')
 CSS='body{margin:0;font:17px/1.5 "Hanken Grotesk",system-ui,sans-serif;color:#000;background:#fff}main,header,footer{max-width:720px;margin:auto;padding:18px 18px}header a{color:#000;text-decoration:none;font-size:30px}h1{font-weight:400;font-size:32px;line-height:1.2;margin:14px 0}h2{font-weight:500;font-size:20px;margin:32px 0 0}h3{font-weight:500;font-size:18px;margin:0}ul.shows{list-style:none;padding:0}ul.shows li{border-top:1px solid #ccc;padding:16px 0}ul.shows p{margin:2px 0}a{color:#1a3fe0}.go{display:inline-block;background:#000;color:#fff;padding:12px 18px;border-radius:8px;text-decoration:none}.areas a{display:inline-block;margin:0 14px 8px 0;padding:4px 0}footer{color:#555;font-size:15px}'
 def page(path,title,desc,h1,intro,body,L,button):

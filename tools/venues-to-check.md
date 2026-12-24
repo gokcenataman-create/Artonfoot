@@ -1,0 +1,37 @@
+# Venues to add
+
+The Monday update takes venues from the top of "Next", checks each one on its own website, adds it, and moves its name to "Done" or "Could not confirm" (with the date and the reason). It also adds new names it finds.
+
+## Next: Richmond, Twickenham, Barnes and Kingston
+- The Fountain Gallery, 26 Bridge Road, East Molesey KT8 9HA (new show every two weeks)
+- The Art Buyer Gallery, 28 Bridge Road, East Molesey KT8 9HA
+- Barnes Fine Art Gallery, Barnes
+- Riverside Art Gallery, 36 High Street, Barnes SW13 9LP
+- Faam Gallery, 16 Richmond Hill TW10 6QX, and its Twickenham gallery
+- Kew Gallery, Sandycombe Road, Kew
+- Portland The Gallery, 80 Hill Rise, Richmond TW10 6UB
+- Whitewall Galleries, 18 Hill Street, Richmond TW9 1TN
+- Shirley Sherwood Gallery and Marianne North Gallery, Kew Gardens
+- Strawberry Hill House, Marble Hill, Ham House (only when they have an art exhibition)
+- Riverside Gallery, Richmond (check that it still exists)
+- Dorich House Museum, Kingston Vale (website down until January 2027)
+- Turner's House, Twickenham (closed until February 2027)
+
+## Next: Mayfair, from Gökçen's perfect gallery day
+White Cube Mason's Yard, Thomas Dane, GRIMM, The Mayor Gallery, Saatchi Yates, Thaddaeus Ropac, Max Hetzler, Lyndsey Ingram, Sylvia Kouvali, SETAREH, Gagosian Grosvenor Hill, Gagosian Davies Street, Gallery FUMI, David Zwirner, Sprüth Magers, Hauser & Wirth, Ordovas, Pace, Almine Rech, Pilar Corrias, Nahmad Projects, Helly Nahmad, Lehmann Maupin, Waddington Custot, Frieze No. 9 Cork Street, Holtermann Fine Art, Dirimart, Ab-Anbar
+
+## Next: East London
+The Approach, Raven Row, Peer, Rocket, V&A East Museum, Maureen Paley Three Colts Lane, Herald St, Benjamin Rhodes Arts, SLQS Gallery, Royal Drawing School, Carlos/Ishikawa, Emalin, Union Pacific, Project Native Informant, Mother's Tankstation, Modern Art, Victoria Miro (Wharf Road), Parasol unit, Matt's Gallery
+
+## Next: new areas
+- South London: Goldsmiths CCA, Copeland Gallery, Bosse & Baum, Dulwich Picture Gallery, Newport Street Gallery, Gasworks, Studio Voltaire
+- Wimbledon, Putney and Wandsworth
+- Chelsea and Kensington: Saatchi Gallery, Serpentine, Design Museum
+- Marylebone: Lisson Gallery, Wallace Collection
+- Camden and Hampstead: Camden Art Centre, Ben Uri, Zabludowicz (check that it still exists)
+- Chiswick, Hammersmith and Notting Hill
+- Greenwich, Deptford and Woolwich
+
+## Done
+
+## Could not confirm
