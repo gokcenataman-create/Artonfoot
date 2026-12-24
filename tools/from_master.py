@@ -4,10 +4,10 @@ Writes the public shows.json (confirmed exhibitions only) and checked.json, chec
 import json,sys,os,re,subprocess,datetime
 def public(M):
     # confirmed exhibitions, plus one grey 'not checked yet' pin for each gallery that has nothing confirmed
-    S=[{k:v for k,v in s.items() if k!='chk' and not(k=='al' and v=='Dates not checked yet')} for s in M if s.get('ok') and not s.get('ev')];seen={(s['ad'],s['pc']) for s in S}|{(s['g'],s['pc']) for s in S}
+    S=[{k:v for k,v in s.items() if k!='chk' and not(k=='al' and v=='Dates not checked yet')} for s in M if s.get('ok') and not s.get('ev')];key=lambda s:(s['ad'],s['pc'],s['g'].split()[0].strip(','));seen={key(s) for s in S}|{(s['g'],s['pc']) for s in S}
     for s in M:
-        if s.get('ok') or s.get('ev') or (s['ad'],s['pc']) in seen or (s['g'],s['pc']) in seen:continue
-        seen.add((s['ad'],s['pc']));S.append(dict(id=s['id'],g=s['g'],t='Exhibition not checked yet',ad=s['ad'],pc=s['pc'],hood=s['hood'],s='',e='2099-12-31',h='',web=s['web'],ok=0,re=None,note='',ll=s['ll'],v=s.get('v',20),al='Dates not checked yet',chk=1))
+        if s.get('ok') or s.get('ev') or key(s) in seen or (s['g'],s['pc']) in seen:continue
+        seen.add(key(s));S.append(dict(id=s['id'],g=s['g'],t='Exhibition not checked yet',ad=s['ad'],pc=s['pc'],hood=s['hood'],s='',e='2099-12-31',h='',web=s['web'],ok=0,re=None,note='',ll=s['ll'],v=s.get('v',20),al='Dates not checked yet',chk=1))
     return S
 def main():
     R=os.path.dirname(os.path.dirname(os.path.abspath(__file__)));M=json.load(open(sys.argv[1]));day=sys.argv[2];datetime.date.fromisoformat(day);os.chdir(R)
