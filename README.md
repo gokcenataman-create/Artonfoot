@@ -8,3 +8,5 @@ Website: artonfoot.com
 - `checked.json`: the date the listings were last checked
 
 Map: OpenFreeMap, OpenMapTiles, OpenStreetMap. Built with Leaflet and MapLibre GL JS.
+
+After changing `shows.json`, run `python3 tools/pages.py` to rebuild the pages in `exhibitions/`, the sitemap and the area links.
