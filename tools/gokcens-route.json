@@ -1,0 +1,310 @@
+[
+ {
+  "name": "Green Park to St James’s",
+  "stops": [
+   {
+    "g": "White Cube",
+    "ad": "25-26 Mason’s Yard",
+    "pc": "SW1Y 6BU",
+    "ll": [
+     51.50761,
+     -0.13724
+    ]
+   },
+   {
+    "g": "Thomas Dane Gallery",
+    "ad": "3 and 11 Duke Street",
+    "pc": "SW1Y 6BN",
+    "ll": [
+     51.5072,
+     -0.13739
+    ]
+   },
+   {
+    "g": "GRIMM",
+    "ad": "43a Duke Street",
+    "pc": "SW1Y 6DD",
+    "ll": [
+     51.50698,
+     -0.13768
+    ]
+   },
+   {
+    "g": "Sadie Coles HQ",
+    "ad": "8 Bury Street",
+    "pc": "SW1Y 6AB",
+    "ll": [
+     51.50669,
+     -0.13811
+    ],
+    "show": "Sadie Coles HQ, Bury Street"
+   },
+   {
+    "g": "The Mayor Gallery",
+    "ad": "9 Bury Street",
+    "pc": "SW1Y 6AB",
+    "ll": [
+     51.50669,
+     -0.13811
+    ]
+   },
+   {
+    "g": "Saatchi Yates",
+    "ad": "14 Bury Street",
+    "pc": "SW1Y 6AL",
+    "ll": [
+     51.50703,
+     -0.13843
+    ]
+   }
+  ]
+ },
+ {
+  "name": "Dover Street to Bourdon Street",
+  "stops": [
+   {
+    "g": "Thaddaeus Ropac",
+    "ad": "37 Dover Street",
+    "pc": "W1S 4NJ",
+    "ll": [
+     51.5085,
+     -0.14254
+    ]
+   },
+   {
+    "g": "Galerie Max Hetzler",
+    "ad": "41 Dover Street",
+    "pc": "W1S 4NS",
+    "ll": [
+     51.50805,
+     -0.14212
+    ]
+   },
+   {
+    "g": "Lyndsey Ingram",
+    "ad": "20 Bourdon Street",
+    "pc": "W1K 3PL",
+    "ll": [
+     51.51093,
+     -0.14568
+    ]
+   },
+   {
+    "g": "Sylvia Kouvali",
+    "ad": "12a Bourdon Street",
+    "pc": "W1K 3PG",
+    "ll": [
+     51.51093,
+     -0.14568
+    ]
+   },
+   {
+    "g": "SETAREH",
+    "ad": "2 Bourdon Street",
+    "pc": "W1K 3PA",
+    "ll": [
+     51.51063,
+     -0.14682
+    ]
+   }
+  ]
+ },
+ {
+  "name": "Grosvenor Hill to Hay Hill",
+  "stops": [
+   {
+    "g": "Gagosian",
+    "ad": "20 Grosvenor Hill",
+    "pc": "W1K 3QD",
+    "ll": [
+     51.51146,
+     -0.14618
+    ]
+   },
+   {
+    "g": "Gagosian",
+    "ad": "17-19 Davies Street",
+    "pc": "W1K 3DE",
+    "ll": [
+     51.51112,
+     -0.14783
+    ]
+   },
+   {
+    "g": "Gallery FUMI",
+    "ad": "2-3 Hay Hill",
+    "pc": "W1J 6AS",
+    "ll": [
+     51.50936,
+     -0.14358
+    ]
+   }
+  ]
+ },
+ {
+  "name": "Grafton Street to Savile Row",
+  "stops": [
+   {
+    "g": "David Zwirner",
+    "ad": "24 Grafton Street",
+    "pc": "W1S 4EZ",
+    "ll": [
+     51.50947,
+     -0.14303
+    ]
+   },
+   {
+    "g": "Sprüth Magers",
+    "ad": "7A Grafton Street",
+    "pc": "W1S 4EJ",
+    "ll": [
+     51.50999,
+     -0.14377
+    ]
+   },
+   {
+    "g": "Hauser & Wirth",
+    "ad": "23 Savile Row",
+    "pc": "W1S 2ET",
+    "ll": [
+     51.51196,
+     -0.14082
+    ]
+   },
+   {
+    "g": "Ordovas",
+    "ad": "25 Savile Row",
+    "pc": "W1S 2ER",
+    "ll": [
+     51.51166,
+     -0.14159
+    ]
+   },
+   {
+    "g": "Sadie Coles HQ",
+    "ad": "17 Savile Row",
+    "pc": "W1S 3PN",
+    "ll": [
+     51.51135,
+     -0.14037
+    ],
+    "show": "Sadie Coles HQ, Savile Row"
+   }
+  ]
+ },
+ {
+  "name": "Hanover Square to Conduit Street",
+  "stops": [
+   {
+    "g": "Pace Gallery",
+    "ad": "5 Hanover Square",
+    "pc": "W1S 1HQ",
+    "ll": [
+     51.51392,
+     -0.14314
+    ]
+   },
+   {
+    "g": "Almine Rech",
+    "ad": "11 St George Street",
+    "pc": "W1S 2FD",
+    "ll": [
+     51.51235,
+     -0.14339
+    ]
+   },
+   {
+    "g": "Pilar Corrias",
+    "ad": "51 Conduit Street",
+    "pc": "W1S 2YT",
+    "ll": [
+     51.51203,
+     -0.1417
+    ]
+   }
+  ]
+ },
+ {
+  "name": "Cork Street",
+  "stops": [
+   {
+    "g": "Nahmad Projects",
+    "ad": "2 Cork Street",
+    "pc": "W1S 3LB",
+    "ll": [
+     51.5106,
+     -0.14202
+    ]
+   },
+   {
+    "g": "Helly Nahmad Gallery",
+    "ad": "2 Cork Street",
+    "pc": "W1S 3LB",
+    "ll": [
+     51.5106,
+     -0.14202
+    ]
+   },
+   {
+    "g": "Lehmann Maupin",
+    "ad": "No. 9 Cork Street",
+    "pc": "W1S 3LL",
+    "ll": [
+     51.51018,
+     -0.1417
+    ]
+   },
+   {
+    "g": "Waddington Custot",
+    "ad": "11-12 Cork Street",
+    "pc": "W1S 3LT",
+    "ll": [
+     51.51011,
+     -0.14162
+    ]
+   },
+   {
+    "g": "Frieze No. 9 Cork Street",
+    "ad": "9 Cork Street",
+    "pc": "W1S 3LL",
+    "ll": [
+     51.51018,
+     -0.1417
+    ],
+    "show": "Frieze No. 9 Cork Street"
+   },
+   {
+    "g": "Holtermann Fine Art",
+    "ad": "30 Cork Street",
+    "pc": "W1S 3NG",
+    "ll": [
+     51.51048,
+     -0.14143
+    ]
+   }
+  ]
+ },
+ {
+  "name": "Princes Street to Fitzrovia",
+  "stops": [
+   {
+    "g": "Dirimart",
+    "ad": "23 Princes Street",
+    "pc": "W1B 2LY",
+    "ll": [
+     51.5144,
+     -0.14256
+    ]
+   },
+   {
+    "g": "Ab-Anbar Gallery",
+    "ad": "34 Mortimer Street",
+    "pc": "W1W 7JS",
+    "ll": [
+     51.51806,
+     -0.1399
+    ]
+   }
+  ]
+ }
+]
