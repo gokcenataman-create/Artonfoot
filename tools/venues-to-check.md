@@ -2,6 +2,9 @@
 
 The Monday update takes venues from the top of "Next", checks each one on its own website, adds it, and moves its name to "Done" or "Could not confirm" (with the date and the reason). It also adds new names it finds.
 
+## Watch every week
+- Unit, 3 Hanover Square W1S 1HD (https://unitlondon.com): temporarily closed because of building work next door (seen 24 December 2026). Gökçen wants it on her perfect gallery day, next to Pace. When its website says it is open again, update its record and tell her in the message, so it can be added to her route.
+
 ## Next: Richmond, Twickenham, Barnes and Kingston
 - The Fountain Gallery, 26 Bridge Road, East Molesey KT8 9HA (new show every two weeks)
 - The Art Buyer Gallery, 28 Bridge Road, East Molesey KT8 9HA
