@@ -7,7 +7,7 @@ R=os.path.dirname(os.path.dirname(os.path.abspath(__file__)));os.chdir(R)
 B='https://artonfoot.com/';E=lambda s:html.escape(s or '',quote=True)
 CHK=json.load(open('checked.json'))['checked'];today=max(CHK,datetime.date.today().isoformat())
 AREAS=[('mayfair','mayfair','Mayfair and St James’s'),('fitzrovia','fitzrovia-soho','Fitzrovia and Soho'),('bloomsbury','bloomsbury-holborn','Bloomsbury and Holborn'),('clerkenwell','clerkenwell-old-street','Clerkenwell and Old Street'),('shoreditch','shoreditch-whitechapel','Shoreditch and Whitechapel'),('east','bethnal-green-hackney','Bethnal Green and Hackney'),('marylebone','marylebone-hyde-park','Marylebone and Hyde Park'),('west','trafalgar-square-westminster','Trafalgar Square and Westminster'),('southbank','south-bank-bermondsey','South Bank and Bermondsey'),('south','south-london','Vauxhall, Peckham and South London'),('kensington','kensington','Kensington'),('north','camden-hampstead','Camden and Hampstead'),('richmond','richmond-twickenham','Richmond and Twickenham'),('southwest','kingston-hampton-court','Kingston and Hampton Court'),('ealing','ealing-chiswick','Ealing and Chiswick')]
-S=[s for s in json.load(open('shows.json')) if not s.get('ev') and not s.get('none') and (s.get('e') or '9')>=today]
+S=[s for s in json.load(open('shows.json')) if not s.get('ev') and not s.get('none') and not s.get('chk') and (s.get('e') or '9')>=today]
 def D(d):
     x=datetime.date.fromisoformat(d);return f'{x.day} {x:%B %Y}'
 N=['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday']
