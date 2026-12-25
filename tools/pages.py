@@ -43,7 +43,7 @@ def page(path,title,desc,h1,intro,body,L,button):
 <script type="application/ld+json">{ld(h1,url,L)}</script></head>
 <body><header><a href="{up}">Art on Foot</a></header><main><h1>{E(h1)}</h1><p>{intro}</p><p>{button}</p>{body}
 <h2>Exhibitions in other areas</h2><nav class="areas">{links(up)}</nav></main>
-<footer><p>Listings checked {D(CHK)}. Dates come from the venues’ own websites, but plans change. Check before you travel.</p><p>Made by <a href="https://gokcenataman.net">Gökçen Ataman Tanyer</a>.</p></footer></body></html>
+<footer><p>Listings checked {D(CHK)}. Dates come from the venues’ own websites, but plans change. Check before you travel.</p><p>Made by <a href="https://gokcenataman.net">Gökçen Ataman Tanyer</a>.</p></footer><script src="{up}visits.js" defer></script></body></html>
 '''
     os.makedirs(path,exist_ok=True);open(path+'index.html','w').write(t)
 P=[(k,sl,n,sorted([s for s in S if s['hood']==k],key=lambda s:(bool(s.get('s') and s['s']>today),s['g'],s.get('e') or ''))) for k,sl,n in AREAS]
@@ -93,7 +93,7 @@ me.onclick=()=>{if(watch!==null){stop();say('');return}if(!navigator.geolocation
 <body><header><a href="../">Art on Foot</a></header><main style="padding-bottom:0"><h1>Gökçen’s perfect gallery day</h1><p>{N} galleries in one day, from Green Park to Fitzrovia. The walking is about {hm(walk)} in total. With 10 minutes in each gallery, the day takes about {round((walk+10*N)/60)} hours{", plus lunch" if K else ""}.</p>{lunch}<p>Some galleries close on Sundays and Mondays, so Tuesday to Saturday is best.</p></main>
 <div id="map" role="region" aria-label="Map of the route"></div><main>{body}<p style="margin-top:32px"><a class="go" href="../">Plan your own walk</a></p></main>
 <footer><p>Walking times are estimates. Galleries close between shows and hours change, so check before you go.</p><p>Route by <a href="https://gokcenataman.net">Gökçen Ataman Tanyer</a>.</p></footer>
-<script src="../lib/leaflet.js"></script><script src="../lib/maplibre-gl.js"></script><script src="../lib/leaflet-maplibre-gl.js"></script><script>{js}</script></body></html>
+<script src="../lib/leaflet.js"></script><script src="../lib/maplibre-gl.js"></script><script src="../lib/leaflet-maplibre-gl.js"></script><script>{js}</script><script src="../visits.js" defer></script></body></html>
 ''');return N
 RN=route() if os.path.exists('tools/gokcens-route.json') else 0
 i=open('index.html').read();i,c=re.subn(r'<!--areas-->.*?<!--/areas-->',lambda m:'<!--areas-->Exhibitions in '+links('')+'<!--/areas-->',i,flags=re.S);assert c==1;open('index.html','w').write(i)
