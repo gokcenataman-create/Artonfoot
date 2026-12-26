@@ -25,9 +25,15 @@ def when(s):
     if s.get('al') and not (a and a>today):return s['al']+('' if s['al'].startswith('Until') else ', open to visit')
     if a and a>today:return 'Opens '+D(a)+(', until '+D(b) if b else '')
     return ('On now, until '+D(b)) if b else 'On now'
+def fee(s):
+    n=s.get('note') or ''
+    if s.get('chk') or s.get('none'):return ''
+    if 'may need a ticket' in n or 'rest are free' in n or s['g']=='Mall Galleries':return 'May need a ticket'
+    if re.search(r'needs? a ticket|Included with',n):return 'Ticket needed'
+    return 'Free entry' if 'Free entry' in n or s.get('v',20)<=20 else ''
 def item(s):
     h=hours(s.get('h'));re_=s.get('re')
-    return f'<li><h3>{E(s["t"])}</h3><p><b>{E(s["g"])}</b>, {E(", ".join(filter(None,[s.get("ad"),s.get("pc")])))}</p><p>{when(s)}</p>'+(f'<p>Usual hours: {h}</p>' if h else '')+(f'<p>Closed for the holidays until {D(re_)}</p>' if re_ and re_>today else '')+f'<p><a href="{E(s["web"])}">{E(s["g"].split(",")[0])} website</a></p></li>'
+    return f'<li><h3>{E(s["t"])}</h3><p><b>{E(s["g"])}</b>, {E(", ".join(filter(None,[s.get("ad"),s.get("pc")])))}</p><p>{when(s)}</p>'+(f'<p>{fee(s)}</p>' if fee(s) else '')+(f'<p>Usual hours: {h}</p>' if h else '')+(f'<p>Closed for the holidays until {D(re_)}</p>' if re_ and re_>today else '')+f'<p><a href="{E(s["web"])}">{E(s["g"].split(",")[0])} website</a></p></li>'
 def ld(name,url,L):
     ev=[{"@type":"ListItem","position":i+1,"item":{"@type":"ExhibitionEvent","name":s['t'],"startDate":s['s'],"endDate":s['e'],"url":s['web'],"location":{"@type":"Place","name":s['g'],"address":{"@type":"PostalAddress","streetAddress":s.get('ad') or '',"addressLocality":"London","postalCode":s.get('pc') or '',"addressCountry":"GB"}}}} for i,s in enumerate([s for s in L if s.get('s') and s.get('e') and not s.get('al')])]
     return json.dumps({"@context":"https://schema.org","@type":"CollectionPage","name":name,"url":url,"inLanguage":"en-GB","isPartOf":{"@type":"WebSite","name":"Art on Foot","url":B},"mainEntity":{"@type":"ItemList","itemListElement":ev}},ensure_ascii=False).replace('<','\\u003c')
@@ -65,15 +71,15 @@ def route():
     walk=round(sum(km(a['ll'],b['ll']) for a,b in zip(A,A[1:]))/4.8*60/5)*5;hm=lambda m:' '.join(filter(None,[f'{m//60} h' if m>=60 else '',f'{m%60} min' if m%60 else '']))
     go=[]
     for i in range(0,N-1,10):  # Google Maps takes at most 11 stops in one link
-        c=A[i:i+11];go.append(f'<a class="btn" href="{E("https://www.google.com/maps/dir/?api=1&travelmode=walking&origin="+quote(place(c[0]))+"&destination="+quote(place(c[-1]))+("&waypoints="+quote("|".join(map(place,c[1:-1]))) if len(c)>2 else ""))}" target="_blank" rel="noopener">Stops {i+1} to {i+len(c)}</a>')
+        c=A[i:i+11];go.append(f'<a class="btn" href="{E("https://www.google.com/maps/dir/?api=1&travelmode=walking&origin="+quote(place(c[0]))+"&destination="+quote(place(c[-1]))+("&waypoints="+quote("|".join(map(place,c[1:-1]))) if len(c)>2 else ""))}" target="_blank" rel="noopener">Stops {i+1} to {i+len(c)}: {E(c[0]["g"])} to {E(c[-1]["g"])}</a>')
     K=json.load(open('tools/gokcens-lunch.json')) if os.path.exists('tools/gokcens-lunch.json') else None
     lunch=f'<p>{E(K["top"])}</p>' if K else ''
     li=''
     for i,s in enumerate(A):
-        on=[x for x in S if x['g']==s.get('show') and (not x.get('s') or x['s']<=today)]
+        on=[x for x in S if (x['g']==s.get('show') if s.get('show') else x.get('pc')==s['pc'] and x['g'].split()[0].strip(',')==s['g'].split()[0]) and not x.get('chk') and not x.get('none') and (not x.get('s') or x['s']<=today) and (not x.get('e') or x['e']>=today)]
         li+=f'<li value="{i+1}"><b>{E(s["g"])}</b><br><a href="https://www.google.com/maps/search/?api=1&query={quote(place(s))}" target="_blank" rel="noopener">{E(s["ad"])}, {E(s["pc"])}</a>'+''.join(f'<br><span class="on">On now: {E(x["t"])}'+(f', until {D(x["e"])}' if x.get('e') else '')+'</span>' for x in on)+'</li>'
         if K and K['after']==i+1:li+=f'<li class="lunch"><b>Lunch: {E(K["g"])}</b><br><a href="https://www.google.com/maps/search/?api=1&query={quote(place(K))}" target="_blank" rel="noopener">{E(K["ad"])}, {E(K["pc"])}</a></li>'
-    body=f'<p class="gos"><button class="btn me" id="me" aria-pressed="false">Follow the whole route on this map</button><span id="mes" role="status"></span></p><p class="gos">Or get directions from Google Maps, which takes a few stops at a time:<br>{" ".join(go)}</p><ol>{li}</ol>'
+    body=f'<p class="gos"><button class="btn me" id="me" aria-pressed="false">Follow the whole route on this map</button><span id="mes" role="status"></span></p><p class="gos">Or get directions from Google Maps, which takes a few stops at a time. Each part starts where the last one ends, and Google shows letters instead of our numbers:<br>{" ".join(go)}</p><ol>{li}</ol>'
     title='Gökçen’s perfect gallery day in Mayfair, London | Art on Foot';desc=f'Artist Gökçen Ataman Tanyer’s perfect gallery day: {N} galleries in St James’s, Mayfair and Fitzrovia, in one walking route with a map.'
     j=json.dumps({"@context":"https://schema.org","@type":"TouristTrip","name":"Gökçen’s perfect gallery day","description":desc,"url":url,"author":{"@type":"Person","name":"Gökçen Ataman Tanyer","url":"https://gokcenataman.net"},"itinerary":{"@type":"ItemList","numberOfItems":N,"itemListElement":[{"@type":"ListItem","position":q[0],"item":{"@type":"ArtGallery","name":s['g'],"address":f"{s['ad']}, London {s['pc']}"}} for q,s in zip(pts,A)]}},ensure_ascii=False).replace('<','\\u003c')
     css=CSS+'#map{height:min(52vh,460px);background:#f0f0ee;z-index:0}.btn{display:inline-block;font:inherit;font-size:15px;border:1.5px solid #000;border-radius:8px;padding:9px 14px;background:#fff;color:#000;text-decoration:none;cursor:pointer;margin:0 6px 8px 0}.btn[aria-pressed=true]{background:#000;color:#fff}.m{margin:2px 0 10px;color:#555}ol{padding-left:34px}ol li{margin:0 0 12px;padding-left:4px}.on{color:#0a7d3c}.n{background:#1a3fe0;color:#fff;border:2px solid #fff;border-radius:50%;font:600 12px/22px "Hanken Grotesk",sans-serif;text-align:center;box-shadow:0 1px 3px #0006}.here{background:#d0021b;border:3px solid #fff;border-radius:50%;box-shadow:0 0 0 2px #d0021b,0 2px 8px #0008}.btn.me{background:#000;color:#fff;font-size:17px;padding:12px 18px}#mes{display:block;min-height:1.5em;color:#555;font-size:15px}.n.eat{background:#0a7d3c;border-radius:14px;line-height:20px}ol .lunch{list-style:none;border:1.5px solid #0a7d3c;border-radius:10px;padding:10px 14px;margin:16px 0 18px}.n.big{font-size:17px;line-height:34px;cursor:pointer}[hidden]{display:none!important}section{border-top:1px solid #ccc;margin-top:26px}section h2{margin-top:22px}'
