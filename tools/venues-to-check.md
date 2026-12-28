@@ -6,8 +6,8 @@ The Monday update takes venues from the top of "Next", checks each one on its ow
 - Unit, 3 Hanover Square W1S 1HD (https://unitlondon.com): temporarily closed because of building work next door (seen 24 December 2026). Gökçen wants it on her perfect gallery day, next to Pace. When its website says it is open again, update its record and tell her in the message, so it can be added to her route.
 
 ## Next, first of all: the grey pins
-Records with ok 0 show on the website as a grey pin, "Not checked yet". Turn as many as possible into confirmed records (ok 1; from_master.py then removes the grey marking by itself). Mayfair first. These 12 were still grey on 28 December 2026 (many are between shows or their websites could not be opened):
-Anthony Wilkinson (fitzrovia), Rocket (east), New Art Projects (clerkenwell), The Gallery of Everything (marylebone), Cedric Bardawil (fitzrovia), SOAS Gallery (bloomsbury), Raven Row (shoreditch), 198 Contemporary Arts & Learning (south), Camden Arts Projects (north), LUX (north), Kingsgate Project Space (north), Helly Nahmad Gallery (mayfair)
+Records with ok 0 show on the website as a grey pin, "Not checked yet". Turn as many as possible into confirmed records (ok 1; from_master.py then removes the grey marking by itself). Mayfair first. These 2 were still grey on 28 December 2026 (many are between shows or their websites could not be opened):
+Raven Row (shoreditch; its website shows no dates to us), The Gallery of Everything (marylebone; its website gives no end date)
 
 ## Next: galleries in Mayfair and St James's that are missing from the list
 Go street by street: Cork Street, Savile Row, Dover Street, Albemarle Street, Old and New Bond Street, Duke Street, Bury Street, Ryder Street, Bruton Street, Davies Street, Heddon Street. Gökçen wants all of them on the map.
@@ -47,4 +47,4 @@ Corvi-Mora (1a Kempsford Road SE11 4NU), Pippy Houldsworth Gallery (Jacqueline d
 24 December 2026: Sprüth Magers, Ordovas, Hauser & Wirth, Frieze No. 9 Cork Street, Saatchi Yates (show ended 29 November), Sylvia Kouvali, The Redfern Gallery, Huxley-Parlour, Osborne Samuel, Portland Gallery, Messums London, Timothy Taylor, The Fountain Gallery, The Art Buyer Gallery, Riverside Gallery Barnes, Faam Gallery (both), Newport Street Gallery, Studio Voltaire, Ben Uri, Dulwich Picture Gallery, Gasworks, Goldsmiths CCA, Serpentine, Lisson, Design Museum, Camden Art Centre, Freud Museum.
 
 ## Could not confirm
-28 December 2026 (only seen on listings sites): Helly Nahmad (its website did not open), Rocket, New Art Projects, Anthony Wilkinson, 198 Contemporary Arts, The Gallery of Everything (its website gives no end date).
+28 December 2026: New Art Projects (Dave Beech, from 15 January) and Anthony Wilkinson (Matt Calderwood, from 16 January) are only on listings sites. Check their own websites in January. Helly Nahmad: website did not open. SOAS Gallery opens again on 14 January, show not named yet. London Mithraeum: Laurent Grasso not on its website yet.
